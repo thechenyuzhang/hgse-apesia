@@ -1,42 +1,67 @@
-import React, { useEffect } from "react";
-import logo from "./logo.svg";
-import "./App.css";
-import Dictaphone from "./components/Dictaphone";
-import BetterUI from "./components/BetterUI";
-import InteractiveUI from "./components/InteractiveUI";
-// import Test from "./components/Test";
+import React from "react";
+import Home from "./components/Home";
+import Team from "./components/Team";
+import Constitution from "./components/Constitution";
+import Speakers from "./components/Speakers";
+import Schedule from "./components/Schedule";
+import Alumni from "./components/Alumni";
+import Events from "./components/Events";
+import Sponsors from "./components/Sponsors";
+import Hiring from "./components/Hiring";
+import AboutUs from "./components/AboutUs";
+import EventsEdspark2023 from "./components/EventsEdspark2023";
 
-function App() {
-  useEffect(() => {
-    document.getElementsByTagName("title")[0].text = "ConverGPT";
-  });
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
-  return (
-    <div className="App">
-      <header className="App-header">
-        {/* <img src={logo} className="App-logo" alt="logo" /> */}
-        {/* <h1>Virtual Being - ChenYu = ChatGPT + Conversational UI </h1>
-        <p>
-          designed with &#10084;&#65039; by{" "}
-          <a
-            href="https://www.linkedin.com/in/charliechenyuzhang/"
-            target="_blank"
-          >
-            Charlie
-          </a>
-        </p>
-        <i>
-          currently only support Chrome web browser, and English. More features
-          coming soon.
-        </i> */}
+export const routes = [
+  {
+    path: "/speakers",
+    element: <Speakers />,
+  },
+  {
+    path: "/team",
+    element: <Team />,
+  },
+  {
+    path: "/schedule",
+    element: <Schedule />,
+  },
+  {
+    path: "/constitution",
+    element: <Constitution />,
+  },
+  {
+    path: "/alumni",
+    element: <Alumni />,
+  },
+  {
+    path: "/events",
+    element: <Events />,
+  },
+  {
+    path: "/edspark2023",
+    element: <EventsEdspark2023 />,
+  },
+  {
+    path: "/sponsor",
+    element: <Sponsors />,
+  },
+  {
+    path: "/hiring",
+    element: <Hiring />,
+  },
+  {
+    path: "/about-us",
+    element: <AboutUs />,
+  },
+  {
+    path: "/",
+    element: <Home />,
+  },
+];
 
-        {/* <Dictaphone /> */}
-        {/* <BetterUI /> */}
-        <InteractiveUI />
-        {/* <Test></Test> */}
-      </header>
-    </div>
-  );
+const router = createBrowserRouter(routes);
+
+export default function App() {
+  return <RouterProvider router={router} />;
 }
-
-export default App;

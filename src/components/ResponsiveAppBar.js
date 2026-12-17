@@ -46,6 +46,7 @@ function ResponsiveAppBar() {
   const navigate = useNavigate();
 
   const handleNavClick = (page) => {
+    handleCloseNavMenu();
     if (page.toLowerCase() === "home") {
       navigate(`/`);
       return;
@@ -90,7 +91,8 @@ function ResponsiveAppBar() {
           <Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" } }}>
             <IconButton
               size="large"
-              aria-label="account of current user"
+              aria-label="Open site navigation"
+              aria-expanded={Boolean(anchorElNav)}
               aria-controls="menu-appbar"
               aria-haspopup="true"
               onClick={handleOpenNavMenu}
