@@ -1,29 +1,24 @@
-# HGSE APESIA · Student organization website
+# HGSE APESIA · Finding the people behind an event
 
-A prospective member wants to know who runs the organization and how to
-get involved. Someone returning after a conference may be looking for an
-older program instead. This React site gives both readers a direct path
-into Harvard GSE APESIA's work.
+<img src="src/assets/apesia-logo.png" alt="HGSE APESIA" width="170">
 
-[Organization website](https://apesia.org/) · [Route definitions](src/App.js)
+I served as **Sponsorship Chair** for HGSE APESIA. That role is listed in the [team directory](src/components/Team.js). A visitor looking for the person responsible for sponsorship can start with a role and open a profile, even if they have never met anyone on the team.
 
-![APESIA site preview from June 2024](https://github.com/CharlieChenyuZhang/hgse-apesia/assets/22360911/89bf2a06-11af-4504-85d8-5030a830342e)
+[Organization website](https://apesia.org/) · [React route map](src/App.js)
 
-## Find a page
+## Two ways through the site
 
-| Reader's question | Path |
+| Visitor | Path through the archive |
 | --- | --- |
-| What does APESIA do? | `/about-us` and `/constitution` |
-| Who is involved? | `/team` and `/alumni` |
-| How can I participate? | `/hiring` and `/events` |
-| What was on the EdSpark 2023 program? | `/edspark2023` |
-| Where are the supporting event pages? | `/speakers`, `/schedule` and `/sponsor` |
+| A prospective member | Start at `/about-us`, open a card on `/team` for a biography, then check `/hiring` or `/events`. The `/alumni` page covers earlier members. |
+| An EdSpark attendee | Follow the [event timeline](src/components/Events.js) to [EdSpark 2023](src/components/EventsEdspark2023.js) for the May 20 program at Gutman Library. The direct route is `/edspark2023`. |
 
-The [navigation bar](src/components/ResponsiveAppBar.js) presents a
-smaller set of destinations than the full route map. A page can remain
-accessible by direct link after an event leaves the menu.
+The [responsive navigation](src/components/ResponsiveAppBar.js) keeps six destinations in the menu. Direct links preserve access to older pages without giving every conference its own tab. The route map also includes `/constitution`, `/speakers`, `/schedule` and `/sponsor`. The [Sponsor page](src/components/Sponsors.js) is a placeholder.
 
-## Run and review
+Dates, recruitment notices and roles describe the archive. Check with the organization for current information.
+
+<details>
+<summary>Run the site and check a direct link</summary>
 
 ```sh
 npm ci
@@ -38,5 +33,6 @@ host that returns the application entry point for deep links.
 Run `npm test -- --watchAll=false` to check the route list and
 `npm run build` for the static bundle. For content changes, edit the
 appropriate [page component](src/components/) and verify both desktop
-and mobile layouts. Treat event dates, recruitment copy and the preview
-as historical material until confirmed by the organization.
+and mobile layouts.
+
+</details>
